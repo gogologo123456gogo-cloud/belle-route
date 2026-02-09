@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>BELLE ROUTE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Roboto:wght@100..900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header class="header" id="MainPage">
+    <div class="backdrop" id="backdrop"></div>
+    <div class="container">
+      <div class="header_top">
+        <nav class="menu">
+          <button class="menu_btn" id="menu_btn">
+            <span></span>
+          </button>
+          <ul class="menu_list">
+            <li class="menu_item">
+              <a href="index.html#MainPage" class="menu_link">О нас</a>
+            </li>
+            <li class="menu_item">
+              <a href="index.html#Services" class="menu_link">Услуги</a>
+            </li>
+            <li class="menu_item">
+              <a href="index.html#Tours" class="menu_link">Туры</a>
+            </li>
+            <li class="menu_item">
+              <a href="index.html#Footer" class="menu_link">Контакты</a>
+            </li>
+          </ul>
+          <ul class="menu_dropdown" id="menu_dropdown">
+            <li class="menu_item">
+              <a href="index.html#MainPage" class="menu_link">О нас</a>
+            </li>
+            <li class="menu_item">
+              <a href="index.html#Services" class="menu_link">Услуги</a>
+            </li>
+            <li class="menu_item">
+              <a href="index.html#Tours" class="menu_link">Туры</a>
+            </li>
+            <li class="menu_item">
+              <a href="index.html#Footer" class="menu_link">Контакты</a>
+            </li>
+          </ul>
+        </nav>
+        <a href="index.html#Footer" class="logo">
+          <img src="images/logo.svg" alt="Logo">
+        </a>
+        <a href="tel:+79487590244" class="header_phone">
+          <img src="images/phone 1.svg" class="header_phone_img" alt="phone">
+          <span>
+            +7 948 759 02 44
+          </span>
+        </a>
+      </div>
+      <h1 class="header_title">
+        НОВЫЙ ВЗГЛЯД НА
+        ЕВРОПУ
+      </h1>
+      <p class="header_text">
+        Мы предлагаем индивидуальные и групповые туры по странам Европы, включая подбор маршрутов, бронирование отелей и
+        организацию экскурсий.
+      </p>
+      <a href="index.html#Request" class="header_btn">
+        Оставить заявку
+      </a>
+    </div>
+  </header>
+  <section class="services section-box" id="Services">
+    <div class="container">
+      <h2 class="section_title">
+        Наши услуги
+      </h2>
+      <ul class="serv_list">
+        <li class="serv_item">
+          <p class="serv_item_title">Туры</p>
+          <p class="serv_item_text">Авторские туры по странам Европы, классические экскурсионные маршруты,
+            гастрономические и винные путешествия, романтические поездки и медовые месяцы, горнолыжные и активные туры,
+            пляжный отдых на лучших курортах Европы.</p>
+        </li>
+        <li class="serv_item">
+          <p class="serv_item_title">транспорт</p>
+          <p class="serv_item_text">Подбор и бронирование авиабилетов, покупка железнодорожных билетов, аренда
+            автомобилей, организация индивидуальных и групповых трансферов.</p>
+        </li>
+        <li class="serv_item">
+          <p class="serv_item_title">
+            Проживание
+          </p>
+          <p class="serv_item_text">Бронирование отелей категории 3–5★, размещение в бутик-отелях и апартаментах, аренда
+            загородных вилл и шале, проживание в исторических и дизайнерских отелях.</p>
+        </li>
+        <li class="serv_item">
+          <p class="serv_item_title">Экскурсии</p>
+          <p class="serv_item_text">Экскурсии с лицензированными русскоязычными и местными гидами, билеты в музеи и
+            достопримечательности без очередей, посещение театров, концертов и фестивалей, участие в тематических
+            мастер-классах.</p>
+        </li>
+        <li class="serv_item">
+          <p class="serv_item_title">Документы</p>
+          <p class="serv_item_text">Консультации по визовым вопросам и документам, оформление туристического
+            страхования, круглосуточная поддержка клиентов во время поездки, помощь в экстренных ситуациях.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+  <section class="tours section-box" id="Tours">
+    <div class="container">
+      <h2 class="tours_title">
+        Популярные туры
+      </h2>
+      <!-- Slider main container -->
+      <div class="tour_slider swiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <div class="tour_item">
+              <img src="images/projects/france.jpg" alt="Tour 1">
+              <div class="tour_item_info">
+                <h3 class="tour_item_title">париж</h3>
+                <p class="tour_item_desct">РОМАНТИЧЕСКОЕ ПУТЕШЕСТВИЕ</p>
+                <p class="tour_item_text">
+                  Уютные улочки, аромат свежих круассанов и вечерние прогулки. Тур позволит увидеть главные
+                  достопримечательности и насладиться атмосферой настоящей Франции.
+                </p>
+                <a href="index.html#Request" class="tour_item_btn">Подробнее</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="tour_item">
+              <img src="images/projects/amsterdam.jpg" alt="Tour 2">
+              <div class="tour_item_info">
+                <h3 class="tour_item_title">амстердам</h3>
+                <p class="tour_item_desct">ЯРКОЕ ПРИКЛЮЧЕНИЕ</p>
+                <p class="tour_item_text">
+                  Каналы,цветные дома,мосты и живая атмосфера города. Вас ждут прогулки по
+                  старым кварталам, красивые набережные и ощущение лёгкости,за которое так любят Амстердам.
+                </p>
+                <a href="index.html#Request" class="tour_item_btn">Подробнее</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="tour_item">
+              <img src="images/projects/rim.jpg" alt="Tour 3">
+              <div class="tour_item_info">
+                <h3 class="tour_item_title">РИМ</h3>
+                <p class="tour_item_desct">ГОРОД ИСТОРИИ И АТМОСФЕРЫ </p>
+                <p class="tour_item_text">
+                  Погрузитесь в атмосферу вечного города: Колизей, Ватикан и уютные улочки Трастевере. Вы попробуете
+                  настоящую итальянскую кухню и увидите гланые достопримечательности без спешки.
+                </p>
+                <a href="index.html#Request" class="tour_item_btn">Подробнее</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="tour_item">
+              <img src="images/projects/barcelona.jpg" alt="Tour 4">
+              <div class="tour_item_info">
+                <h3 class="tour_item_title">БАРСЕЛОНА</h3>
+                <p class="tour_item_desct">ГОРОД МОРЯ И ГАУДИ</p>
+                <p class="tour_item_text">
+                  Откройте яркую архитектуру Гауди, прогулки по Рамбле и закаты на берегу
+                  Средиземного моря. Вас ждут уютные кафе, рынки с местными деликатесами и живая атмосфера Испании.
+                </p>
+                <a href="index.html#Request" class="tour_item_btn">Подробнее</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tour_arrow tour_arrow-prev"><img src="images/Arrow-left.svg" alt="Arrow-left"></div>
+        <div class="tour_arrow tour_arrow-next"><img src="images/Arrow-right.svg" alt="Arrow-right"></div>
+      </div>
+    </div>
+  </section>
+  <section class="request" id="Request">
+    <div class="container">
+      <div class="request_inner">
+        <div class="request_inner-form">
+          <h2 class="request_title section_title">
+            Получить полную информацию о предаставляемых услугах
+          </h2>
+          <form action="" class="request_form">
+            <input type="" class="request_form-input" placeholder="Введите свой вопрос">
+            <button class="request_form-btn" type="submit">
+              Потвердить
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer class="footer" id="Footer">
+    <div class="container">
+      <div class="footer_inner">
+        <a href="index.html#MainPage" class="footer_logo">
+          <img src="images/footer-logo.svg" alt="logo">
+        </a>
+        <ul class="footer_nav">
+          <li class="footer_item">
+            <a href="index.html#MainPage" class="footer_nav-link">о нас</a>
+          </li>
+          <li class="footer_item">
+            <a href="index.html#Services" class="footer_nav-link">услуги</a>
+          </li>
+          <li class="footer_item">
+            <a href="index.html#Tours" class="footer_nav-link">туры</a>
+          </li>
+          <li class="footer_item">
+            <a href="index.html#Footer" class="footer_nav-link">контакты</a>
+          </li>
+        </ul>
+
+        <ul class="footer_social">
+          <li class="footer_social-item">
+            <a href="mailto:arsdijvastin64@gmail.com" class="footer_social-link">
+              <img src="images/icons/Vector.svg" alt="mail">
+              <span>arsdijvastin64@gmail.com</span>
+            </a>
+          </li>
+          <li class="footer_social-item">
+            <a href="https://t.me/Matnys" class="footer_social-link">
+              <img src="images/icons/tg.svg" alt="telegramm">
+              <span>@Matnys</span>
+            </a>
+          </li>
+        </ul>
+
+        <ul class="footer_contacs">
+          <li class="footer_contacts-item">
+            <a href="https://yandex.ru/maps/-/CPQQiLZo" class="footer_contatss-link" target="_blank">
+              <img src="images/icons/adress.svg" alt="adress">
+              <span>Р.ggН.Д, Буденновсffdsкий 10/6</span>
+            </a>
+          </li>
+          <li class="footer_contatss-link">
+            <a href="tel:+79487590244" class="footer_contatss-link">
+              <img src="images/phone 1.svg" alt="phone">
+              <span>+7 948 759 02 44</span>
+            </a>
+          </li>
+        </ul>
+
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
