@@ -1,68 +1,84 @@
-# BELLE ROUTE — Travel Landing Page
+# Проект: Туристический лендинг (project_html)
 
-A responsive, single-page website for a travel agency. The page highlights services, popular tours (with a slider), and includes a request form that opens the user's mail client with the typed text.
+Полноценный одностраничный сайт (лендинг) с адаптивной вёрсткой, выпадающим меню, слайдером туров и формой заявки. Проект ориентирован на демонстрацию интерфейсных решений, аккуратной анимации и UX-паттернов без использования сборщиков.
 
-## Overview
-This project is a static landing page designed for a travel brand. It is built with semantic HTML, custom CSS, and a small amount of vanilla JavaScript for interactions. Content is in Russian and the layout is fully responsive.
+## Содержание
+- Описание
+- Структура проекта
+- Технологии
+- Запуск локально
+- Скрипты и функциональность
+- Стили и гайд по классам
+- Медиа и изображения
+- Адаптивность
+- Лицензия
 
-## Features
-- Hero section with primary CTA
-- Services list with card-like items
-- Popular tours slider (Swiper)
-- Request form that opens an email draft (mailto)
-- Responsive navigation and mobile menu
-- Footer with contact details and social links
+## Описание
+- Хедер с фоновым изображением и навигацией.
+- Выпадающее меню (dropdown) с плавной анимацией, кликается по всей площади пункта.
+- Секция с преимуществами/сервисами.
+- Слайдер с туристическими предложениями (Swiper), стрелочная навигация.
+- Блок заявки с формой (отправка в почтовый клиент через mailto c автоподстановкой темы).
+- Футер с навигацией и контактами.
 
-## Page Sections
-- Header / Hero: brand, phone, CTA
-- Services: grid list of offerings
-- Tours: Swiper slider with images and descriptions
-- Request: user input form
-- Footer: logo, navigation, email/telegram, address, phone
+## Структура проекта
+```
+project_html/
+├─ index.html            # Главная страница
+├─ README.md             # Документация (этот файл)
+├─ css/
+│  ├─ reset.css          # CSS reset
+│  └─ style.css          # Основные стили проекта
+├─ js/
+│  └─ main.js            # Логика меню, dropdown, слайдера и формы
+└─ images/
+   ├─ header/            # Изображения для хедера
+   ├─ icons/             # Иконки
+   ├─ projects/          # Картинки туров
+   ├─ request/           # Фон для секции заявки
+   └─ logo.svg, ...
+```
 
-## Interactions & Behavior
-- Mobile menu: toggles open/close with a backdrop, closes on backdrop click or `Escape` key.
-- Slider: Swiper initialized with breakpoints for 1–3 slides per view.
-- Request form: opens the default mail client in a new window and pre-fills the email body with the input text. The recipient is taken from the footer `mailto:` link and the subject defaults to "Запрос с сайта".
+## Технологии
+- HTML5, CSS3 (flex/grid, переменные, transition/transform)
+- JavaScript (ES6+)
+- Swiper (слайдер)
+- Без сборщиков, работает напрямую в браузере
 
-## Tech Stack
-- HTML5
-- CSS3 (custom properties, responsive grid/flex)
-- Vanilla JavaScript
-- Swiper (CDN)
-- Google Fonts (Montserrat, Roboto)
+## Запуск локально
+Вариант 1: открыть файл напрямую
+- Откройте в браузере файл: project_html/index.html
 
-## Project Structure
-- `index.html` — main page markup
-- `css/reset.css` — reset styles
-- `css/style.css` — layout and visual styles
-- `js/main.js` — mobile menu, slider setup, request form mailto logic
-- `images/` — assets and icons
+Вариант 2: локальный сервер (рекомендуется для корректной загрузки ресурсов)
+- Python 3: `python3 -m http.server` и перейти в http://localhost:8000/project_html/
+- Node (serve): `npx serve .` и перейти по ссылке на директорию project_html
 
-## Customization
-- Update text content directly in `index.html`.
-- Swap images in `images/` and adjust image filenames in the HTML.
-- Update the footer email link (`mailto:`) to change where the request form sends the draft.
-- Tweak colors and common values in `:root` inside `css/style.css`.
-- Adjust breakpoints in `css/style.css` and Swiper settings in `js/main.js`.
+## Скрипты и функциональность (js/main.js)
+- Кнопка меню (гамбургер): открытие/закрытие dropdown, затемнение подложкой (backdrop), закрытие по клику на фон и по Escape.
+- Dropdown пункты: клик по любой части пункта вызывает переход по вложенной ссылке; при клике по самой ссылке — стандартный переход.
+- Слайдер туров: инициализация Swiper с брейкпоинтами (1/2/3 карточки на разных ширинах), стрелочная навигация.
+- Форма заявки: перехват submit, формирование mailto со значением из поля ввода, открытие в почтовом клиенте в новой вкладке.
 
-## Notes
-- The request form does not send email automatically; it only opens a draft via `mailto:`.
-- The slider and fonts rely on CDN resources. For offline use, download and bundle them locally.
+## Стили и гайд по классам (css/style.css)
+- Переменные в :root для цветов, скруглений, анимаций.
+- Блоки:
+  - .header, .header_top — шапка, сетка 1fr auto 1fr
+  - .menu, .menu_list, .menu_dropdown, .menu_item, .menu_link — главное меню, выпадающее меню
+  - .logo — логотип
+  - .services, .serv_list, .serv_item — блок сервисов
+  - .tours_*, .tour_* — слайдер туров
+  - .request_*, .request_form — заявка
+  - .footer_* — футер и элементы навигации
+- Ховеры: плавное «поднятие» ссылок меню (.menu_link) с помощью transform: translateY.
 
-## Browser Support
-- Designed for modern evergreen browsers (Chrome, Edge, Firefox, Safari).
-- If JavaScript is disabled, the mobile menu and slider will not function.
+## Медиа и изображения
+- Используются image-set для различных форматов (avif/webp/jpg) для оптимизации.
+- Изображения лежат в папке images с поддиректориями по назначению.
 
-## Known Limitations
-- No backend or form validation is included.
-- The request input has no explicit label; consider adding one for accessibility.
-- Content is static; no CMS or data source is connected.
+## Адаптивность
+- Основные брейкпоинты: 1200px, 740px, 540px.
+- Меню на малых ширинах переключается в мобильное, список .menu_list скрывается, показывается кнопка .menu_btn и .menu_dropdown.
+- Сетка и размеры шрифтов уменьшаются на малых экранах.
 
-## Possible Improvements
-- Add form validation and a real submission endpoint.
-- Improve accessibility (labels, focus states, ARIA for the mobile menu).
-- Add lazy-loading for images.
-- Create a build step (minify CSS/JS, optimize images).
-
-
+## Лицензия
+Свободное использование в учебных и демонстрационных целях. Для коммерческого использования проверьте права на изображения и иконки в папке images.
