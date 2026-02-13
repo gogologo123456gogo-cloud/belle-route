@@ -1,38 +1,50 @@
-// Mobile Menu Toggle
+
 const menuBtn = document.getElementById('menu_btn');
 const menuDropdown = document.getElementById('menu_dropdown');
 const backdrop = document.getElementById('backdrop');
 
-// Toggle menu on button click
-menuBtn.addEventListener('click', () => {
-    menuBtn.classList.toggle('active');
-    menuDropdown.classList.toggle('active');
-    backdrop.classList.toggle('active');
-});
+const setMenuState = (isOpen) => {
+    menuBtn.classList.toggle('active', isOpen);
+    menuDropdown.classList.toggle('active', isOpen);
+    backdrop.classList.toggle('active', isOpen);
+};
 
-// Close menu when backdrop is clicked
-backdrop.addEventListener('click', () => {
-    menuBtn.classList.remove('active');
-    menuDropdown.classList.remove('active');
-    backdrop.classList.remove('active');
-});
+const closeMenu = () => setMenuState(false);
+const toggleMenu = () => setMenuState(!menuDropdown.classList.contains('active'));
 
-// Close menu when a menu item is clicked
+menuBtn.addEventListener('click', toggleMenu);
+backdrop.addEventListener('click', closeMenu);
+
 const menuItems = menuDropdown.querySelectorAll('.menu_item');
-menuItems.forEach(item => {
-    item.addEventListener('click', () => {
-        menuBtn.classList.remove('active');
-        menuDropdown.classList.remove('active');
-        backdrop.classList.remove('active');
+menuItems.forEach((item) => {
+    item.addEventListener('click', (e) => {
+        const directAnchor = e.target.closest('a');
+        if (directAnchor && item.contains(directAnchor)) {
+            // Клик по самой ссылке — даём браузеру перейти и закрываем меню
+            closeMenu();
+            return;
+        }
+        const link = item.querySelector('a[href]');
+        if (link) {
+            const href = link.getAttribute('href');
+            const target = link.getAttribute('target');
+            if (href && href.trim() !== '' && href !== '#') {
+                if (target === '_blank') {
+                    window.open(href, '_blank');
+                } else {
+                    window.location.href = href;
+                }
+            } else {
+                link.click();
+            }
+        }
+        closeMenu();
     });
 });
 
-// Close menu on Escape key
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && menuDropdown.classList.contains('active')) {
-        menuBtn.classList.remove('active');
-        menuDropdown.classList.remove('active');
-        backdrop.classList.remove('active');
+        closeMenu();
     }
 });
 const swiper = new Swiper('.tour_slider', {

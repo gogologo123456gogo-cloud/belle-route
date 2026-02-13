@@ -76,10 +76,10 @@ button {
 }
 
 .header {
-    background-image: url(..//images/header-bg.jpg);
+    background-image: url(..//images/header/header-bg.jpg);
     background-image: image-set('..//images/header-bg.avif'type('image/avif'),
-            '..//images/header-bg.webp'type('image/webp'),
-            '..//images/header-bg.jpg'type('image/jpeg'),
+            '..//images/header/header-bg.webp'type('image/webp'),
+            '..//images/header/header-bg.jpg'type('image/jpeg'),
         );
     background-repeat: no-repeat;
     background-position: center;
@@ -208,6 +208,7 @@ button {
     padding: 14px 24px;
     border-bottom: 1px solid var(--color-blue-ice-08);
     transition: all 0.3s var(--easing-standard);
+    cursor: pointer; /* make full item feel clickable */
 }
 
 .menu_dropdown .menu_item:hover {
@@ -224,11 +225,16 @@ button {
     font-size: 13px;
     font-weight: 300;
     letter-spacing: 0.5px;
-    transition: color 0.3s var(--easing-standard);
+    display: block; 
+    width: 100%;
+    height: 100%;
+    transform: translateY(0);
+    transition: color 0.25s var(--easing-smooth), transform 0.25s var(--easing-smooth);
 }
 
 .menu_dropdown .menu_link:hover {
     color: #fff;
+    
 }
 
 .menu_list {
@@ -246,14 +252,13 @@ button {
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    transition: 6s var(--easing-standard);
+    display: inline-block;
+    transform: translateY(0);
+    transition: color 0.25s var(--easing-smooth), transform 0.25s var(--easing-smooth);
 }
 
 .menu_list .menu_link:hover {
-    background: linear-gradient(90deg, hsl(219, 100%, 76%) 0%, var(--color-white) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    transform: translateY(-4px);
 }
 
 .logo {
@@ -310,9 +315,10 @@ button {
 }
 .header_btn:hover{
     cursor: pointer;
-    background-color: #2b3a43;
+    background-color: var(--color-navy);
     color: var(--color-bg);
     transition: 0.33s var(--easing-smooth);
+    border: 1px solid var(--color-black);
 }
 
 .services {
@@ -428,7 +434,7 @@ button {
 }
 
 .tour_item_btn:hover {
-    background-color: #2b3a43;
+    background-color: var(--color-navy);
     color: var(--color-blue-ice);
     border-color: transparent;
 }
@@ -464,7 +470,10 @@ button {
 }
 
 .request_inner {
-    background-image: url(../images/bg_request.jpg);
+    background-image: url(../images/request/bg_request.jpg);
+    background-image: image-set('..//images/request/bg_request.avif'type('image/avif'),
+            '..//images/request/bg_request.webp'type('image/webp'),
+            '..//images/request/bg_request.jpg'type('image/jpeg'));
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
@@ -512,7 +521,7 @@ button {
 }
 .request_form-btn:hover {
     cursor: pointer;
-    background-color: #2b3a43;
+    background-color: var(--color-navy);
     color: var(--color-bg);
     transition: 0.33s var(--easing-smooth);
 }
