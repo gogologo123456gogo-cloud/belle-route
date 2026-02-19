@@ -1,4 +1,6 @@
 
+// БЛОК: управление мобильным меню (бургер + выпадающее меню)
+// Находим элементы: кнопка меню, выпадающее меню и фон-затемнение
 const menuBtn = document.getElementById('menu_btn');
 const menuDropdown = document.getElementById('menu_dropdown');
 const backdrop = document.getElementById('backdrop');
@@ -20,7 +22,6 @@ menuItems.forEach((item) => {
     item.addEventListener('click', (e) => {
         const directAnchor = e.target.closest('a');
         if (directAnchor && item.contains(directAnchor)) {
-            // Клик по самой ссылке — даём браузеру перейти и закрываем меню
             closeMenu();
             return;
         }
@@ -76,7 +77,12 @@ const requestForm = document.querySelector('.request_form');
 if (requestForm) {
     const requestInput = requestForm.querySelector('.request_form-input');
     const footerMailLink = document.querySelector('.footer_social-link[href^="mailto:"]');
-    const fallbackRecipient = 'arsdijvastin64@gmail.com';
+
+    
+    const companyEmail = 'gogologo123456gogo@gmail.com';
+
+    // Резервный получатель: по умолчанию — почта компании
+    const fallbackRecipient = companyEmail;
 
     requestForm.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -95,8 +101,11 @@ if (requestForm) {
         const query = new URLSearchParams(mailtoQuery);
         const subject = query.get('subject') || 'Клиентский вопрос';
 
+        
+        const bodyText = `Клиентский вопрос:\n\n${userText}\n\nПочта компании для связи: ${companyEmail}`;
+
         const encodedSubject = encodeURIComponent(subject);
-        const encodedBody = encodeURIComponent(userText);
+        const encodedBody = encodeURIComponent(bodyText);
         const mailtoUrl = `mailto:${recipient}?subject=${encodedSubject}&body=${encodedBody}`;
         window.open(mailtoUrl, '_blank');
     });

@@ -317,7 +317,7 @@ button {
     cursor: pointer;
     background-color: var(--color-navy);
     color: var(--color-bg);
-    transition: 0.33s var(--easing-smooth);
+    transition: 0.44s var(--easing-smooth);
     border: 1px solid var(--color-black);
 }
 
